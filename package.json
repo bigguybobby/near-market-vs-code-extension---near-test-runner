@@ -1,0 +1,56 @@
+{
+  "name": "near-near-test-runner",
+  "displayName": "VS Code Extension - NEAR Test Runner",
+  "description": "NEAR VS Code extension for test-runner",
+  "version": "0.1.0",
+  "publisher": "cleaner-squad",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:near-near-test-runner.run",
+    "onCommand:near-near-test-runner.refresh"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "near-near-test-runner.run",
+        "title": "VS Code Extension - NEAR Test Runner"
+      },
+      {
+        "command": "near-near-test-runner.refresh",
+        "title": "Refresh VS Code Extension - NEAR Test Runner"
+      }
+    ],
+    "configuration": {
+      "title": "VS Code Extension - NEAR Test Runner",
+      "properties": {
+        "near-near-test-runner.network": {
+          "type": "string",
+          "default": "testnet",
+          "enum": [
+            "testnet",
+            "mainnet"
+          ],
+          "description": "NEAR network"
+        },
+        "near-near-test-runner.rpcUrl": {
+          "type": "string",
+          "default": "https://rpc.testnet.near.org",
+          "description": "NEAR RPC URL"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke.js",
+    "check": "node --check extension.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0"
+  }
+}
